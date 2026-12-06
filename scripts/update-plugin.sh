@@ -107,5 +107,51 @@ if [ -f "$CATALOG_CACHE" ]; then
   echo "    cleared (rebuilds on next launch)."
 fi
 
+# --- Step 7: Move bumped plugins to their new version ---
+# Steps 3-4 keep each entry's old version and installPath, so a plugin whose
+# version went up stays recorded at a cache folder that is never rebuilt.
+# `claude plugin update` rewrites the entry. Project- and local-scope installs
+# belong to other projects, so they are only reported.
+stale_entries() {
+  python3 -c "
+import json, sys
+installed_path, marketplace_path = sys.argv[1], sys.argv[2]
+latest = {p['name']: p.get('version') for p in json.load(open(marketplace_path))['plugins']}
+for key, entries in json.load(open(installed_path)).get('plugins', {}).items():
+    if not key.endswith('@grimoire-cc-mmz'):
+        continue
+    name = key.split('@', 1)[0]
+    for e in entries:
+        if e.get('version') != latest.get(name):
+            print(key, e.get('scope', 'user'), e.get('version'), latest.get(name))
+" "$INSTALLED_PLUGINS" "$MARKETPLACE"
+}
+
+if [ -f "$INSTALLED_PLUGINS" ]; then
+  STALE=$(stale_entries)
+  if [ -n "$STALE" ]; then
+    echo "==> Updating bumped plugins..."
+    if command -v claude >/dev/null 2>&1; then
+      while read -r id scope old new; do
+        if [ "$scope" = "user" ]; then
+          echo "    $id: $old -> $new"
+          claude plugin update "$id" --scope user </dev/null
+        else
+          echo "    !! $id ($scope scope): run 'claude plugin update $id --scope $scope' in that project."
+        fi
+      done <<< "$STALE"
+      STILL=$(stale_entries | awk '$2 == "user"')
+      if [ -n "$STILL" ]; then
+        echo "    !! still on an old version after the update:"
+        echo "$STILL"
+        exit 1
+      fi
+    else
+      echo "    !! claude CLI not found. Run 'claude plugin update <id> --scope <scope>' for:"
+      echo "$STALE"
+    fi
+  fi
+fi
+
 echo ""
 echo "==> Done. Restart Claude Code, then: /plugin install <name>@grimoire-cc-mmz"
