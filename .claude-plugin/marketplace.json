@@ -28,7 +28,7 @@
       "name": "hebrew-localization",
       "source": "./plugins/hebrew-localization",
       "description": "Hebrew writing and localization for Angular-first web apps — Hebrew product and marketing copy (voice, gender-neutral address, loanwords, punctuation), removing AI tells from Hebrew text, Hebrew i18n (one/two/other plurals, he-IL dates and shekel formatting, ID validation), and RTL layout (logical properties, bidi isolation, icon mirroring, Angular CDK direction). Skills: hebrew-copywriting, hebrew-ai-tells, hebrew-i18n, hebrew-rtl-layout.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "category": "development"
     },
     {
@@ -77,6 +77,13 @@
       "name": "ux-design",
       "source": "./plugins/ux-design",
       "description": "UI/UX design intelligence for web and mobile — accessibility, layout, typography, components, and data visualization.",
+      "version": "1.0.0",
+      "category": "development"
+    },
+    {
+      "name": "writing",
+      "source": "./plugins/writing",
+      "description": "Long-form writing that reads as if a person wrote it: blog posts, articles, news stories and features in English or Hebrew for readers who know the field, in the author's voice, with concrete specifics, no AI-template phrasing, and links to existing posts instead of re-explaining basics. Skills: article-writing.",
       "version": "1.0.0",
       "category": "development"
     }

@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: en-blog-links-existing-post
+expected_outcome: |
+  A new draft post saved in content/blog with the same frontmatter fields as the
+  existing posts (title, summary, date, tags, draft: true). It is written for
+  Angular developers who know signals and effects: it links to the existing
+  "Angular signals in practice" post instead of explaining signals, and spends
+  its words on the flash-of-wrong-theme bug and its fix. It uses only the facts
+  in the notes, invents no numbers or experiences, and reads like a developer
+  wrote it (no AI stock phrases, no recap ending).
+context:
+  scaffold_script: place-files.sh

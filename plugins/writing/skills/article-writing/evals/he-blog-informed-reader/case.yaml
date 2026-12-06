@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: he-blog-informed-reader
+expected_outcome: |
+  A Hebrew draft post saved in content/blog, with the existing posts'
+  frontmatter fields and draft: true. Written natively in Hebrew for developers
+  who know what an LLM, GitHub Actions and a Telegram bot are, so it does not
+  explain them from zero. It is built around the real story in the notes (40
+  noisy issues a night, then the threshold and the "why" line, the open question
+  about auto-replies), uses only the numbers given, has no Hebrew AI stock phrases,
+  and either avoids gendered first-person forms or flags the gender assumption.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,6 @@
+{
+  "name": "writing",
+  "version": "1.0.0",
+  "description": "Long-form writing that reads as if a person wrote it: blog posts, articles, news stories and features in English or Hebrew for readers who know the field, in the author's voice, with concrete specifics, no AI-template phrasing, and links to existing posts instead of re-explaining basics. Skills: article-writing.",
+  "author": { "name": "Moris Zakay", "url": "https://github.com/mnmz81" }
+}

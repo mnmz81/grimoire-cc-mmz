@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: he-blog-edit-author-draft
+expected_outcome: |
+  An edited version of the author's Hebrew draft, saved as a draft post in
+  content/blog with the existing posts' frontmatter. It is an edit, not a new
+  piece: the author's facts, sentences, masculine first person and plain-hyphen
+  prefixes (ב-RxJS) stay. The paragraph explaining signals from zero is gone,
+  replaced by a link to the existing "Angular signals in practice" post; the
+  point (UI state in signals, HTTP stays in RxJS) moves to the top; the stock
+  opener, "חשוב לציין" and the "לסיכום" ending are gone; nothing new is added.
+  The reply lists the structural changes.
+context:
+  scaffold_script: place-files.sh

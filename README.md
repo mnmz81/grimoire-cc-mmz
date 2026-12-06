@@ -56,6 +56,7 @@ Caveat: `hunt`, `conductor`, `repo-init` and `new-public-project` call scripts t
 | `taste-skill` | Anti-slop frontend design skills vendored from leonxlnx/taste-skill (MIT) — brief-driven design read, VARIANCE/MOTION/DENSITY dials, AI-tell ban list, redesign audit, style presets (soft, minimalist, brutalist, stitch), full-output enforcement, and image-gen reference skills (web, mobile, brandkit). |
 | `triple-lens-review` | Three-lens code review — bugs, security, and performance — strongest on JavaScript/TypeScript/Python, applies to any language. |
 | `ux-design` | UI/UX design intelligence for web and mobile — accessibility, layout, typography, components, and data visualization. |
+| `writing` | Long-form writing that reads as if a person wrote it: blog posts, articles, news stories and features in English or Hebrew for readers who know the field, in the author's voice, with concrete specifics, no AI-template phrasing, and links to existing posts instead of re-explaining basics. Skills: article-writing. |
 
 <!-- END GENERATED: readme-domains -->
 
