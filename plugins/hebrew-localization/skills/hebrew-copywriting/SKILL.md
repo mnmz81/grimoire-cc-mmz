@@ -2,13 +2,14 @@
 name: hebrew-copywriting
 description: >
   Write or edit Hebrew copy for products and marketing — UI microcopy, error
-  messages, buttons, empty states, emails, landing pages, articles and social
-  posts. Use when the user asks to write or phrase something in Hebrew
+  messages, buttons, empty states, emails, landing pages and social posts.
+  Use when the user asks to write or phrase something in Hebrew
   ("תכתוב בעברית", "נסח לי", "תקן את העברית"), adapt English copy to Hebrew,
   pick a tone (formal, business, direct, casual), address the reader without
   guessing their gender, mix English tech terms into Hebrew, or format
-  numbers, dates and Hebrew punctuation inside copy. Not for de-AI-ing a
-  finished draft (use hebrew-ai-tells) or i18n code (use hebrew-i18n).
+  numbers, dates and Hebrew punctuation inside copy. Not for long-form
+  articles and blog posts (use article-writing), de-AI-ing a finished draft
+  (use hebrew-ai-tells) or i18n code (use hebrew-i18n).
 ---
 
 # Hebrew Copywriting
@@ -18,10 +19,10 @@ grammatically clean, and native — never English with Hebrew words.
 
 ## Workflow
 
-1. **Pin the brief.** Surface (UI string, email, article, post), audience, and
-   voice. If the voice is not given and cannot be inferred, ask once.
-   Otherwise default: UI → direct; marketing → business-casual; legal or
-   official → formal.
+1. **Pin the brief.** Surface (UI string, email, landing page, social post),
+   audience, and voice. If the voice is not given and cannot be inferred, ask
+   once. Otherwise default: UI → direct; marketing → business-casual; legal
+   or official → formal.
 2. **Draft in Hebrew.** Do not write English and translate it. Structure the
    sentence the Hebrew way first.
 3. **Run the checks** in this file (address, grammar, punctuation, loanwords,

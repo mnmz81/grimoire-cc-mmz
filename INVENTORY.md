@@ -80,8 +80,9 @@ Phase 1 collected 21 skills + 36 agents (lossless). Phase 2 grouped the **shippa
 | `taste-skill` | brandkit, brutalist-skill, gpt-tasteskill, image-to-code-skill, imagegen-frontend-mobile, imagegen-frontend-web, minimalist-skill, output-skill, redesign-skill, soft-skill, stitch-skill, taste-skill, taste-skill-v1 | — |
 | `triple-lens-review` | triple-lens-review | — |
 | `ux-design` | ui-ux-design | — |
+| `writing` | article-writing | — |
 
-_10 plugins. This table is generated — run `scripts/generate-catalog.py`._
+_11 plugins. This table is generated — run `scripts/generate-catalog.py`._
 
 <!-- END GENERATED: domains -->
 

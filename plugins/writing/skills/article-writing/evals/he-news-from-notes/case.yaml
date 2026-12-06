@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: he-news-from-notes
+expected_outcome: |
+  A short Hebrew news story in inverted-pyramid form. The first paragraph says
+  who did what, when and where (the nonprofit opened a free web course in Beer
+  Sheva on 1.12). Every fact comes from the press release, the only quote is
+  Dana Levi's, word for word and attributed, and the reporter's voice holds no
+  opinion or judging adjectives and no AI stock phrases.
