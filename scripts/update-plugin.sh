@@ -107,14 +107,15 @@ if [ -f "$CATALOG_CACHE" ]; then
   echo "    cleared (rebuilds on next launch)."
 fi
 
-# --- Step 7: Move bumped plugins to their new version ---
-# Steps 3-4 keep each entry's old version and installPath, so a plugin whose
-# version went up stays recorded at a cache folder that is never rebuilt.
-# `claude plugin update` rewrites the entry. Project- and local-scope installs
-# belong to other projects, so they are only reported.
+# --- Step 7: Rebuild the cache and move bumped plugins to their new version ---
+# Step 3 deletes the cache and nothing refills it, so every installed plugin
+# would fail to load. Steps 3-4 also keep each entry's old version and
+# installPath. `claude plugin install` re-creates a missing cache folder;
+# `claude plugin update` moves a bumped plugin to its new version. Project- and
+# local-scope installs belong to other projects, so they are only reported.
 stale_entries() {
   python3 -c "
-import json, sys
+import json, os, sys
 installed_path, marketplace_path = sys.argv[1], sys.argv[2]
 latest = {p['name']: p.get('version') for p in json.load(open(marketplace_path))['plugins']}
 for key, entries in json.load(open(installed_path)).get('plugins', {}).items():
@@ -122,19 +123,23 @@ for key, entries in json.load(open(installed_path)).get('plugins', {}).items():
         continue
     name = key.split('@', 1)[0]
     for e in entries:
-        if e.get('version') != latest.get(name):
-            print(key, e.get('scope', 'user'), e.get('version'), latest.get(name))
+        missing = not os.path.isdir(e.get('installPath', ''))
+        if missing or e.get('version') != latest.get(name):
+            print(key, e.get('scope', 'user'), e.get('version'), latest.get(name), 'missing' if missing else 'bumped')
 " "$INSTALLED_PLUGINS" "$MARKETPLACE"
 }
 
 if [ -f "$INSTALLED_PLUGINS" ]; then
   STALE=$(stale_entries)
   if [ -n "$STALE" ]; then
-    echo "==> Updating bumped plugins..."
+    echo "==> Rebuilding cache / updating plugins..."
     if command -v claude >/dev/null 2>&1; then
-      while read -r id scope old new; do
+      while read -r id scope old new why; do
         if [ "$scope" = "user" ]; then
-          echo "    $id: $old -> $new"
+          echo "    $id: $old -> $new ($why)"
+          if [ "$why" = "missing" ]; then
+            claude plugin install "$id" --scope user </dev/null
+          fi
           claude plugin update "$id" --scope user </dev/null
         else
           echo "    !! $id ($scope scope): run 'claude plugin update $id --scope $scope' in that project."
