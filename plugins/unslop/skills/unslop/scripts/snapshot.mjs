@@ -203,6 +203,13 @@ try {
       if (selected) node.setAttribute("src", selected);
     });
     copy.querySelectorAll("script, noscript, link[rel='preload'], link[rel='modulepreload'], style").forEach((node) => node.remove());
+    // grimoire: the page is untrusted, so drop the active content that removing <script> leaves behind.
+    copy.querySelectorAll("iframe, object, embed, base, meta[http-equiv]").forEach((node) => node.remove());
+    for (const node of copy.querySelectorAll("*")) {
+      for (const { name, value } of [...node.attributes]) {
+        if (name.startsWith("on") || (["href", "src", "action", "formaction", "xlink:href"].includes(name) && /^\s*(javascript|vbscript):/i.test(value))) node.removeAttribute(name);
+      }
+    }
     // Keep links to permitted sheets whose styles could not be inlined.
     copy.querySelectorAll(stylesheetLinks).forEach((node) => {
       const href = node.href;

@@ -385,6 +385,12 @@ const runtime = `
 `;
 
 const server = createServer((request, response) => {
+  // grimoire: refuse DNS-rebinding requests; only the local render may read the story files.
+  const { port } = server.address();
+  if (![`127.0.0.1:${port}`, `localhost:${port}`].includes(request.headers.host)) {
+    response.writeHead(403);
+    return response.end();
+  }
   const path = decodeStoryPath(request.url);
   if (path === null) {
     response.writeHead(400);
