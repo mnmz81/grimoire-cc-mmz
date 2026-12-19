@@ -8,3 +8,4 @@
 - [ ] No personal data (real name, email, phone, local paths like `/Users/...`)
 - [ ] Tests added or updated, and they pass
 - [ ] Docs updated if behavior changed
+- [ ] `CLAUDE.md` updated if commands, structure or conventions changed

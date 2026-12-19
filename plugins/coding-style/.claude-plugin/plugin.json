@@ -1,6 +1,9 @@
 {
   "name": "coding-style",
-  "version": "1.0.0",
-  "description": "Coding-style and output discipline — Karpathy LLM-mistake guardrails (surgical changes, no overcomplication), laziest-senior-dev minimalism (ponytail: YAGNI, stdlib-first, shortest working diff), and caveman output compression. Skills: karpathy-guidelines, ponytail, caveman.",
-  "author": { "name": "Moris Zakay", "url": "https://github.com/mnmz81" }
+  "version": "2.0.0",
+  "description": "Always-on output and coding discipline: caveman output compression and ponytail laziest-senior-dev minimalism (YAGNI, stdlib-first, shortest working diff), injected at every session and subagent start. Skills: caveman, ponytail.",
+  "author": {
+    "name": "Moris Zakay",
+    "url": "https://github.com/mnmz81"
+  }
 }

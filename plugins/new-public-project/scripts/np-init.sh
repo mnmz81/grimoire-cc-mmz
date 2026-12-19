@@ -36,8 +36,11 @@ git config user.name "$owner"
 cp -R "$T/common/." .
 [ -z "$ci" ] || cp "$T/ci/$ci.yml" .github/workflows/ci.yml
 if [ -n "$eco" ]; then
-  printf '  - package-ecosystem: %s\n    directory: /\n    schedule:\n      interval: weekly\n' "$eco" >> .github/dependabot.yml
+  # limit 0: no version-update PRs, the entry only keeps security updates working
+  printf '  - package-ecosystem: %s\n    directory: /\n    schedule:\n      interval: weekly\n    open-pull-requests-limit: 0\n' "$eco" >> .github/dependabot.yml
 fi
+# npm projects get one weekly "outdated packages" issue instead of Dependabot PRs
+[ "$eco" != npm ] || cp -R "$T/outdated-npm/." .
 { gh api "gitignore/templates/$ignore" --jq .source; cat "$T/gitignore-extra"; } > .gitignore
 
 # fill placeholders (NAME/OWNER/YEAR/DESC/CODEQL_LANG)

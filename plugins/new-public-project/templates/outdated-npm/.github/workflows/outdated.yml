@@ -1,0 +1,33 @@
+name: outdated
+# Reports npm updates in one issue instead of Dependabot version-update PRs.
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: outdated
+  cancel-in-progress: true
+jobs:
+  outdated:
+    name: outdated
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4 # pin
+      - uses: actions/setup-node@v4 # pin
+        if: hashFiles('package-lock.json') != ''
+        with:
+          node-version: lts/*
+      # npm outdated compares against what is installed. No install scripts: nothing is built here.
+      # A private registry needs its token here and in the next step (env NODE_AUTH_TOKEN).
+      - run: npm ci --ignore-scripts
+        if: hashFiles('package-lock.json') != ''
+      - run: ./scripts/outdated-issue.sh
+        if: hashFiles('package-lock.json') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
