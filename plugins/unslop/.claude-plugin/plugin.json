@@ -1,0 +1,6 @@
+{
+  "name": "unslop",
+  "version": "1.0.0",
+  "description": "Turn AI-looking UI into a designed interface with its own character, vendored from heydamir/unslop (CC-BY-4.0, by Damir Sokolovsky): audit the tells, set a direction from the product, then fix spacing, color, icons, copy, type, layout and motion in order. Polish mode keeps an existing brand. Skills: unslop.",
+  "author": { "name": "Moris Zakay", "url": "https://github.com/mnmz81" }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "planning",
+  "version": "1.0.0",
+  "description": "Plan stress-testing before you build: grilling interviews you in rounds over a design tree, with a recommended answer for every question, until nothing is left assumed. Skills: grilling.",
+  "author": { "name": "Moris Zakay", "url": "https://github.com/mnmz81" }
+}

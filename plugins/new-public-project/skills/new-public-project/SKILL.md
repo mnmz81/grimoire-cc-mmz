@@ -3,7 +3,8 @@ name: new-public-project
 description: >
   Start a new project that will be public on GitHub, secure from the first commit. Scaffolds
   the project locally (LICENSE, SECURITY.md, CODEOWNERS, PR and issue templates, CI with
-  gitleaks + CodeQL + PR-title lint, Dependabot, .editorconfig, .claude deny rules for secrets,
+  gitleaks + CodeQL + PR-title lint, Dependabot for security fixes only plus a weekly
+  outdated-packages issue, .editorconfig, .claude deny rules for secrets,
   secret-blocking pre-commit hook, noreply git email), creates a PRIVATE repo, and later runs a
   secrets and personal-data audit before flipping it public and applying branch protection
   (PR only, 1 code-owner approval, owner bypass via PR, squash only, no force-push, protected
@@ -41,6 +42,26 @@ Scripts live in `${CLAUDE_PLUGIN_ROOT}/scripts/`. Needs `gh` (authenticated), `g
    - secret scanning + push protection, Dependabot alerts and security fixes, private vulnerability reporting.
    - Actions: read-only default token, approval required for all outside-contributor runs, only GitHub-owned, verified and listed actions.
    - squash-merge only, auto-delete merged branches, wiki, projects and discussions off.
+
+## Angular and Nx projects (any stack that uses them)
+
+The user wants these on every new project. Apply them after `np-init.sh`, or when retrofitting:
+
+1. **Nx workspace.** Create the project as an Nx workspace (`npx create-nx-workspace`), not a plain `ng new`. Commit `nx.json`.
+2. **Tests run on affected only.** CI runs `nx affected -t lint test build` with `nrwl/nx-set-shas` and `fetch-depth: 0`, never the full suite on every PR. Add the job name to the `checks` list in `np-publish.sh` if it becomes a required check.
+3. **Angular component harnesses.** In Angular tests, query components through CDK harnesses (`TestbedHarnessEnvironment` from `@angular/cdk/testing/testbed`), not raw `querySelector` or `debugElement`. Ship a harness with each reusable component.
+4. **CLAUDE.md stays current.** `np-init.sh` copies `templates/common/CLAUDE.md` into every project and the PR template carries a checkbox for it. Fill in its Commands and Conventions sections at scaffold time, and update it in every PR that changes commands, structure or conventions.
+
+## Dependency updates: one issue, no automatic PRs
+
+The user does not want Dependabot to open version-update PRs. The scaffold sets this up; keep it that way in every project, and apply the same when asked to "turn off Dependabot PRs" in an existing repo:
+
+- `.github/dependabot.yml`: every `updates` entry has `open-pull-requests-limit: 0`. Do not delete the entries: Dependabot security updates need them (and the `registries` block, if the project has a private registry).
+- npm projects (`ts`, `node`): `scripts/outdated-issue.sh` and the `outdated` workflow (Monday 06:00 UTC, or `gh workflow run outdated.yml`). It keeps one issue, "Dependency updates available", and closes it when nothing is outdated. `DRY_RUN=1` prints the body only.
+- Security-fix PRs and Dependabot alerts stay on (`np-publish.sh` enables them). Turn security PRs off only if the user asks.
+- Existing repo: run `scripts/np-deps.sh [--secret NAME]` (adds limit-0 entries for actions, npm per lockfile dir, uv/pip, the outdated workflow, and `NPM_READ_TOKEN` for a private GitHub Packages registry; opens a PR, never merges; `DRY_RUN=1` previews). A private package of another owner needs a PAT secret: `GITHUB_TOKEN` gets 403.
+- In an existing repo, ask before closing open Dependabot PRs, then close them with `gh pr close <n> --comment ...`.
+- Limits: the issue covers npm only. `python` projects and GitHub Actions versions get no update report. A project with a private registry must pass its token (`NODE_AUTH_TOKEN`) to both steps of the workflow.
 
 ## Notes and limits
 
