@@ -105,7 +105,7 @@
       "name": "writing",
       "source": "./plugins/writing",
       "description": "Long-form writing that reads as if a person wrote it: blog posts, articles, news stories and features in English or Hebrew for readers who know the field, in the author's voice, with concrete specifics, no AI-template phrasing, and links to existing posts instead of re-explaining basics. Skills: article-writing.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "category": "development"
     }
   ]

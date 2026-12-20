@@ -90,7 +90,8 @@ that the author didn't write.
   from the author's own writing when it shows. Otherwise ask, and suggest
   recording the answer where later sessions will see it (the project's
   CLAUDE.md). If you cannot ask, use forms that avoid it (past tense,
-  `לדעתי`, `מבחינתי`) and flag it in the note.
+  `לדעתי`, `מבחינתי`) and flag it in the note. Before you finish, check every `אני` with a
+  present-tense verb or adjective (`אני פותח`, `אני בטוחה`): each one marks gender.
 - **One piece, one point.** If you cannot say the point in one sentence, ask,
   or pick one and say which in the note.
 
@@ -195,7 +196,8 @@ the symptoms of missing them.
 4. **Read-aloud pass.** Read it as the reader would. Fix every sentence you'd
    stumble on or would never say out loud.
 5. **Fact pass.** Every number, name, date and quote traces to the material or
-   a source. Every link points to a post that exists. Technical claims you
+   a source. Illustrative values (a sample score, a typical count) are numbers
+   too: use the author's or none. Every link points to a post that exists. Technical claims you
    added from your own knowledge (how an API behaves, what a host does) are
    facts too: check the ones the piece rests on against official docs when
    you can, and list the rest in the note as unverified. Bound the effort:
