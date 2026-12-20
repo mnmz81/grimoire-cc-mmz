@@ -1,15 +1,10 @@
 ---
 name: hebrew-copywriting
 description: >
-  Write or edit Hebrew copy for products and marketing — UI microcopy, error
-  messages, buttons, empty states, emails, landing pages and social posts.
-  Use when the user asks to write or phrase something in Hebrew
-  ("תכתוב בעברית", "נסח לי", "תקן את העברית"), adapt English copy to Hebrew,
-  pick a tone (formal, business, direct, casual), address the reader without
-  guessing their gender, mix English tech terms into Hebrew, or format
-  numbers, dates and Hebrew punctuation inside copy. Not for long-form
-  articles and blog posts (use article-writing), de-AI-ing a finished draft
-  (use hebrew-ai-tells) or i18n code (use hebrew-i18n).
+  Write or edit Hebrew product and marketing copy: UI microcopy, errors, buttons, emails,
+  landing pages, social posts. Use when asked to write or phrase Hebrew ("תכתוב בעברית",
+  "נסח לי"), adapt English copy, pick a tone, or address readers without guessing their
+  gender. Articles: article-writing. De-AI a draft: hebrew-ai-tells. i18n code: hebrew-i18n.
 ---
 
 # Hebrew Copywriting

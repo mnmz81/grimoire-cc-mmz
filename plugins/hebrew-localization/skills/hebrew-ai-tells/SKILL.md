@@ -1,14 +1,10 @@
 ---
 name: hebrew-ai-tells
 description: >
-  Edit Hebrew text so it reads like a fluent Israeli wrote it. Strips the tells
-  of machine-generated Hebrew — stock openers ("בעולם של היום"), filler
-  ("חשוב לציין"), recap closers ("לסיכום"), eager-assistant phrases — and fixes
-  gender-agreement slips, English word order, bureaucratic register, flat
-  rhythm, stray nikud, and too much or too little English. Use when the user
-  asks to make Hebrew sound natural or human ("שיישמע אנושי", "שלא יישמע כמו
-  ChatGPT"), to review or polish AI-written Hebrew, or to tighten a Hebrew
-  draft. Not for writing new copy from a brief (use hebrew-copywriting).
+  Edit Hebrew text so it reads as if a fluent Israeli wrote it: cut stock openers, filler
+  and recap closers, and fix gender agreement, English word order, stiff register and flat
+  rhythm. Use to make Hebrew sound natural or human ("שיישמע אנושי", "שלא יישמע כמו
+  ChatGPT") or to polish AI-written Hebrew. New copy from a brief: hebrew-copywriting.
 ---
 
 # Hebrew AI Tells
@@ -21,7 +17,9 @@ intended register.
 ## Ground rules
 
 - Hebrew in, Hebrew out. Do not translate.
-- Do not add claims, facts or examples that are not in the source.
+- Do not add claims, facts, examples or sentences that are not in the source, not even
+  flagged for review. If a concrete detail would make the text stronger, suggest it in
+  your notes and leave the text without it.
 - Keep the intended register. A legal notice stays formal; it just stops
   sounding generated.
 - Keep English terms that people in the field really use. The goal is how

@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: he-privacy-notice-keeps-register
+expected_outcome: |
+  A tighter, still formal Hebrew privacy-policy clause: the padding (חשוב לציין,
+  יש להדגיש, לאור כל האמור לעיל, לסיכום, על מנת) is gone, the register stays
+  formal, and every legal fact survives unchanged: the data collected (email,
+  phone, site usage data), storage on EU servers for at most 24 months, and the
+  right to request deletion at any time via privacy@example.co.il.
