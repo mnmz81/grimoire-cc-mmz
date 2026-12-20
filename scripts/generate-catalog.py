@@ -46,6 +46,15 @@ README_END = "<!-- END GENERATED: readme-domains -->"
 
 FRONTMATTER = re.compile(r"\A---\n(.*?)\n---\n", re.DOTALL)
 
+# A plugin whose description opens "Alternative to X" (or "Lighter alternative to X") is listed as an
+# alternative to X; every other plugin is primary. The description stays the one source of truth.
+ALTERNATIVE = re.compile(r"\A(?:Lighter )?[Aa]lternative to (?:the built-in )?(\S+?)[,:.]")
+
+
+def status(description: str) -> str:
+    m = ALTERNATIVE.match(description)
+    return f"Alternative to `{m.group(1)}`" if m else "Primary"
+
 
 def load_skill(skill_md: Path) -> dict:
     """Install name + one-line description from a SKILL.md frontmatter."""
@@ -120,11 +129,11 @@ def build_readme_table(plugins: list[dict]) -> str:
     lines = [
         README_BEGIN,
         "",
-        "| Plugin | What it covers |",
-        "| ------ | -------------- |",
+        "| Plugin | Status | What it covers |",
+        "| ------ | ------ | -------------- |",
     ]
     for p in plugins:
-        lines.append(f"| `{p['name']}` | {p['description']} |")
+        lines.append(f"| `{p['name']}` | {status(p['description'])} | {p['description']} |")
     lines += ["", README_END]
     return "\n".join(lines)
 

@@ -1,6 +1,9 @@
 {
   "name": "triple-lens-review",
-  "version": "1.0.0",
-  "description": "Three-lens code review — bugs, security, and performance — strongest on JavaScript/TypeScript/Python, applies to any language.",
-  "author": { "name": "Moris Zakay", "url": "https://github.com/mnmz81" }
+  "version": "1.0.1",
+  "description": "Alternative to the built-in /code-review. Three-lens code review — bugs, security, and performance — strongest on JavaScript/TypeScript/Python, applies to any language.",
+  "author": {
+    "name": "Moris Zakay",
+    "url": "https://github.com/mnmz81"
+  }
 }

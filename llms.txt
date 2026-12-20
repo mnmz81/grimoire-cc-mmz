@@ -61,7 +61,7 @@ Plan stress-testing before you build: grilling interviews you in rounds over a d
 
 ## repo-init
 
-Create a new GitHub repository with protection already switched on: nobody can push straight to main, every change needs a pull request with 1 approval, CI checks must pass, merges are squash-only, secret scanning and Dependabot alerts are enabled, and merged branches are deleted automatically. Runs one script (needs the gh CLI, logged in) and takes about a minute. It sets up GitHub settings only: it adds no CI workflows, license, security policy or privacy audit. Use it whenever the user wants to create or bootstrap a repo, protect main, or require PRs and approvals.
+Lighter alternative to new-public-project: GitHub settings only. Creates a new GitHub repository with protection already switched on: nobody can push straight to main, every change needs a pull request with 1 approval, CI checks must pass, merges are squash-only, secret scanning and Dependabot alerts are enabled, and merged branches are deleted automatically. Runs one script (needs the gh CLI, logged in) in about a minute. Adds no CI workflows, license, security policy or privacy audit; for those, use new-public-project.
 
 - [repo-init](plugins/repo-init/skills/repo-init/SKILL.md): Create a new GitHub repository with protection already switched on: nobody can push straight to main, every change needs a pull request with 1 approval, CI checks must pass, merges are squash-only, secret scanning and Dependabot alerts are enabled, and merged branches are deleted automatically. Runs one script (needs the gh CLI, logged in) and takes about a minute. It sets up GitHub settings only: it adds no CI workflows, license, security policy or privacy audit. Use it whenever the user wants to create or bootstrap a repo, protect main, or require PRs and approvals.
 
@@ -74,7 +74,7 @@ Audit, grade, and improve Claude Code skills and Cursor rules, resolve overlap b
 
 ## taste-skill
 
-Anti-slop frontend design skills vendored from leonxlnx/taste-skill (MIT) — brief-driven design read, VARIANCE/MOTION/DENSITY dials, AI-tell ban list, redesign audit, style presets (soft, minimalist, brutalist, stitch), full-output enforcement, and image-gen reference skills (web, mobile, brandkit).
+Alternative to unslop, with ready-made style presets. Anti-slop frontend design skills vendored from leonxlnx/taste-skill (MIT) — brief-driven design read, VARIANCE/MOTION/DENSITY dials, AI-tell ban list, redesign audit, style presets (soft, minimalist, brutalist, stitch), full-output enforcement, and image-gen reference skills (web, mobile, brandkit).
 
 - [brandkit](plugins/taste-skill/skills/brandkit/SKILL.md): Premium brand-kit image generation skill for creating high-end brand-guidelines boards, logo systems, identity decks, and visual-world presentations. Trained for minimalist, cinematic, editorial, dark-tech, luxury, cultural, security, gaming, developer-tool, and consumer-app brand systems. Optimized for intentional logo concepting, refined composition, sparse typography, strong symbolic meaning, premium mockups, art-directed imagery, and flexible grid layouts.
 - [industrial-brutalist-ui](plugins/taste-skill/skills/brutalist-skill/SKILL.md): Raw mechanical interfaces fusing Swiss typographic print with military terminal aesthetics. Rigid grids, extreme type scale contrast, utilitarian color, analog degradation effects. For data-heavy dashboards, portfolios, or editorial sites that need to feel like declassified blueprints.
@@ -92,7 +92,7 @@ Anti-slop frontend design skills vendored from leonxlnx/taste-skill (MIT) — br
 
 ## triple-lens-review
 
-Three-lens code review — bugs, security, and performance — strongest on JavaScript/TypeScript/Python, applies to any language.
+Alternative to the built-in /code-review. Three-lens code review — bugs, security, and performance — strongest on JavaScript/TypeScript/Python, applies to any language.
 
 - [triple-lens-review](plugins/triple-lens-review/skills/triple-lens-review/SKILL.md): Three-lens code review — bugs/correctness, security, and performance — with severity-ranked findings and concrete fixes. Strongest on JavaScript, TypeScript, and Python; applies the same lenses to other languages. Use when the user asks to review code, check for bugs, audit security, find performance issues, or says "review this", "check my code", "any issues here", "is this code safe", "optimize this code".
 
@@ -104,7 +104,7 @@ Turn AI-looking UI into a designed interface with its own character, vendored fr
 
 ## ux-design
 
-UI/UX design intelligence for web and mobile — accessibility, layout, typography, components, and data visualization.
+Alternative to unslop, as a rulebook rather than a redesign pass. UI/UX design rules for web and mobile — accessibility, layout, typography, components, and data visualization.
 
 - [ui-ux-design](plugins/ux-design/skills/ui-ux-design/SKILL.md): UI/UX design rules for web and mobile interfaces — accessibility, touch targets, layout, typography, color, motion, forms, navigation, charts, and avoiding generic AI-design tells. Use when building, styling, or reviewing a visual interface (page, component, dashboard, form, chart) in any UI framework. For choosing the overall aesthetic direction of a landing page, portfolio, or marketing redesign, prefer design-taste-frontend (taste-skill) and use this skill for the rules and audit. Not for backend, API, or infrastructure work.
 
