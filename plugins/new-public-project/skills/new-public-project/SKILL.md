@@ -27,6 +27,7 @@ Scripts live in `${CLAUDE_PLUGIN_ROOT}/scripts/`. Needs `gh` (authenticated), `g
    ```
    It creates `./<name>`, scaffolds files, pins every GitHub Action to a commit SHA, installs and self-tests the secret-blocking hook, sets the project's git email to the GitHub noreply address and the commit name to the GitHub username (never the real name), makes the first commit, and creates the PRIVATE repo. Add `--no-remote` for a local-only scaffold.
 3. Tell the user the repo is private and protections are not active yet (free plan limit), so they work on branches anyway.
+4. Once the project has real code (its first feature PR, or right away when retrofitting an existing repo), run `claude-code-setup:claude-automation-recommender` once and offer its suggestions. It recommends hooks, skills and MCP servers from the code, so an empty scaffold gives it nothing to read. Run it again only after a big change of stack or structure, not on every PR.
 
 ## Stage 2: publish (public)
 
