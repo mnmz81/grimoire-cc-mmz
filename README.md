@@ -91,6 +91,24 @@ scripts/
 
 `skills/`, `agents/`, `commands/`, and `hooks/` inside a plugin are **auto-discovered** — nothing is listed individually in the manifests.
 
+## Evals
+
+Eval suites live at the plugin level, in `plugins/<plugin>/evals/<case>/` (`case.yaml`, `prompt.md`,
+`graders/*.md`). `claude plugin eval` refuses an eval dir inside `skills/`. Each run spends your own
+Claude usage, so run one case first:
+
+```bash
+# hebrew-localization: hebrew-ai-tells (3 cases, text in and out)
+claude plugin eval plugins/hebrew-localization --runs 1 --ablation none
+
+# writing: article-writing (4 cases; three copy input files and save a post)
+claude plugin eval plugins/writing --scaffold --allow-tools Write Edit --runs 1 --ablation none
+```
+
+`--scaffold` runs each case's `place-files.sh` and `--allow-tools Write Edit` lets the skill save its
+file; without them those cases fail for the harness, not the skill. Graders judge only the finished
+text, not the user's input or the notes that explain the changes.
+
 ## Adding a new domain
 
 1. Create `plugins/<domain>/` with a `.claude-plugin/plugin.json` (use kebab-case for the name):
