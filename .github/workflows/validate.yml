@@ -22,6 +22,9 @@ jobs:
       - name: Catalog in sync with plugin.json manifests
         run: python3 scripts/generate-catalog.py --check
 
+      - name: Catalog status column parser
+        run: python3 tests/catalog_status_test.py
+
       - name: SKILL.md frontmatter is strict YAML
         run: python3 scripts/check-frontmatter.py
 

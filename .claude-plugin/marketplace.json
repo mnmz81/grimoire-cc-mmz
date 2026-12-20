@@ -62,8 +62,8 @@
     {
       "name": "repo-init",
       "source": "./plugins/repo-init",
-      "description": "Create a new GitHub repository with protection already switched on: nobody can push straight to main, every change needs a pull request with 1 approval, CI checks must pass, merges are squash-only, secret scanning and Dependabot alerts are enabled, and merged branches are deleted automatically. Runs one script (needs the gh CLI, logged in) and takes about a minute. It sets up GitHub settings only: it adds no CI workflows, license, security policy or privacy audit. Use it whenever the user wants to create or bootstrap a repo, protect main, or require PRs and approvals.",
-      "version": "1.0.1",
+      "description": "Lighter alternative to new-public-project: GitHub settings only. Creates a new GitHub repository with protection already switched on: nobody can push straight to main, every change needs a pull request with 1 approval, CI checks must pass, merges are squash-only, secret scanning and Dependabot alerts are enabled, and merged branches are deleted automatically. Runs one script (needs the gh CLI, logged in) in about a minute. Adds no CI workflows, license, security policy or privacy audit; for those, use new-public-project.",
+      "version": "1.0.2",
       "category": "development"
     },
     {
@@ -76,15 +76,15 @@
     {
       "name": "taste-skill",
       "source": "./plugins/taste-skill",
-      "description": "Anti-slop frontend design skills vendored from leonxlnx/taste-skill (MIT) — brief-driven design read, VARIANCE/MOTION/DENSITY dials, AI-tell ban list, redesign audit, style presets (soft, minimalist, brutalist, stitch), full-output enforcement, and image-gen reference skills (web, mobile, brandkit).",
-      "version": "1.1.0",
+      "description": "Alternative to unslop, with ready-made style presets. Anti-slop frontend design skills vendored from leonxlnx/taste-skill (MIT) — brief-driven design read, VARIANCE/MOTION/DENSITY dials, AI-tell ban list, redesign audit, style presets (soft, minimalist, brutalist, stitch), full-output enforcement, and image-gen reference skills (web, mobile, brandkit).",
+      "version": "1.1.1",
       "category": "development"
     },
     {
       "name": "triple-lens-review",
       "source": "./plugins/triple-lens-review",
-      "description": "Three-lens code review — bugs, security, and performance — strongest on JavaScript/TypeScript/Python, applies to any language.",
-      "version": "1.0.0",
+      "description": "Alternative to the built-in /code-review. Three-lens code review — bugs, security, and performance — strongest on JavaScript/TypeScript/Python, applies to any language.",
+      "version": "1.0.1",
       "category": "development"
     },
     {
@@ -97,8 +97,8 @@
     {
       "name": "ux-design",
       "source": "./plugins/ux-design",
-      "description": "UI/UX design intelligence for web and mobile — accessibility, layout, typography, components, and data visualization.",
-      "version": "1.0.0",
+      "description": "Alternative to unslop, as a rulebook rather than a redesign pass. UI/UX design rules for web and mobile — accessibility, layout, typography, components, and data visualization.",
+      "version": "1.0.1",
       "category": "development"
     },
     {

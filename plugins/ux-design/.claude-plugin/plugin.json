@@ -1,6 +1,9 @@
 {
   "name": "ux-design",
-  "version": "1.0.0",
-  "description": "UI/UX design intelligence for web and mobile — accessibility, layout, typography, components, and data visualization.",
-  "author": { "name": "Moris Zakay", "url": "https://github.com/mnmz81" }
+  "version": "1.0.1",
+  "description": "Alternative to unslop, as a rulebook rather than a redesign pass. UI/UX design rules for web and mobile — accessibility, layout, typography, components, and data visualization.",
+  "author": {
+    "name": "Moris Zakay",
+    "url": "https://github.com/mnmz81"
+  }
 }
