@@ -1,6 +1,6 @@
 ---
 name: il-web-compliance
-description: Compliance check for websites and web apps that serve users in Israel, against two laws - Privacy Protection Law Amendment 13 (in force 14.8.2025) and the web accessibility rules (Service Accessibility Regulations 2013, reg. 35, IS 5568 / WCAG AA). Scans the code, writes COMPLIANCE.md with findings by severity, then proposes and applies fixes. Use it whenever a website, landing page, web app, form, signup/contact page, cookie or analytics setup is being built, changed, reviewed, committed, opened as a PR or deployed - even if the user does not mention privacy, accessibility, נגישות, פרטיות, תיקון 13 or ת"י 5568. Also use it for /il-web-compliance, "בדיקת תאימות", "בדוק נגישות", "בדוק פרטיות".
+description: Compliance check for websites and web apps that serve users in Israel, against two laws - Privacy Protection Law Amendment 13 (in force 14.8.2025) and the accessibility rules (Service Accessibility Regulations 2013, reg. 35, IS 5568 / WCAG AA). Scans the code, writes COMPLIANCE.md with findings by severity, then proposes and applies fixes. Use it whenever a website, landing page, web app, form, signup/contact page, cookie or analytics setup is being built, changed, reviewed, committed, opened as a PR or deployed - even if the user does not mention privacy, accessibility, נגישות, פרטיות, תיקון 13 or ת"י 5568. Also use it for /il-web-compliance, "בדיקת תאימות", "בדוק נגישות", "בדוק פרטיות".
 ---
 
 # Israeli web compliance check (Amendment 13 + accessibility)

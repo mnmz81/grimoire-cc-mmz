@@ -39,5 +39,23 @@ class InventorySkillRoots(unittest.TestCase):
             ids = {i["id"] for i in json.loads(out.stdout)["items"]}
             self.assertTrue({"skill:alpha", "skill:beta"} <= ids, out.stderr)
 
+class InventoryInstalledPlugins(unittest.TestCase):
+    def run_inventory(self, home: Path, *extra: str) -> set[tuple[str, str]]:
+        import os
+        out = subprocess.run([sys.executable, "-m", "scripts.inventory", *extra],
+                             cwd=HERE, capture_output=True, text=True, env={**os.environ, "HOME": str(home)})
+        return {(i["id"], i["tree"]) for i in json.loads(out.stdout)["items"]}
+
+    def test_scans_installed_plugin_skills_by_default(self):
+        with tempfile.TemporaryDirectory() as t:
+            home = Path(t)
+            make_skill(home / "cache" / "p1" / "skills", "gamma")
+            (home / ".claude" / "plugins").mkdir(parents=True)
+            (home / ".claude" / "plugins" / "installed_plugins.json").write_text(json.dumps(
+                {"plugins": {"p1@mkt": [{"installPath": str(home / "cache" / "p1")}],
+                             "gone@mkt": [{"installPath": str(home / "missing")}]}}))
+            self.assertIn(("skill:gamma", "plugin:p1@mkt"), self.run_inventory(home))
+            self.assertEqual(set(), self.run_inventory(home, "--no-plugins"))
+
 if __name__ == "__main__":
     unittest.main()

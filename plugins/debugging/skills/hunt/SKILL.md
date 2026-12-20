@@ -132,4 +132,4 @@ Per-file or per-component reviews (whatever your project uses) gate individual c
 is a **repo-wide sweep** — it catches regressions accumulating across changes, dead code from
 deleted features, and systemic anti-patterns too diffuse for a single-file review.
 Run it after a batch of changes ship or whenever the manual audit count looks suspiciously low.
-Hand any finding that needs deeper root-cause to Sleuth before filing.
+Hand any finding that needs deeper root-cause to `superpowers:systematic-debugging` before filing.

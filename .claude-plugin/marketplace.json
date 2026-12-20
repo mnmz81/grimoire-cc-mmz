@@ -20,8 +20,8 @@
     {
       "name": "debugging",
       "source": "./plugins/debugging",
-      "description": "Debugging discipline plus whole-repo bug sweeps — systematic root-cause-first fixing (sleuth: investigate before editing, one hypothesis at a time, stop after three failed fixes) and a fan-out of read-only hunters (hunt + 10 hunter agents) that surface bugs across an entire codebase. Skills: sleuth, hunt.",
-      "version": "1.0.0",
+      "description": "Whole-repo bug sweeps: the hunt skill fans out 10 read-only hunter agents across a codebase, dedups findings by stable ID, and files one GitHub issue per finding on request. Root-cause debugging is left to superpowers:systematic-debugging. Skills: hunt.",
+      "version": "2.0.0",
       "category": "development"
     },
     {
@@ -35,21 +35,21 @@
       "name": "il-web-compliance",
       "source": "./plugins/il-web-compliance",
       "description": "Compliance gate for websites serving users in Israel: Privacy Protection Law Amendment 13 and accessibility under reg. 35 / IS 5568 / WCAG 2.1 AA. Scans the code, writes COMPLIANCE.md with a PASS/FAIL verdict, and proposes fixes. Skills: il-web-compliance.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "category": "development"
     },
     {
       "name": "mushilu-studio",
       "source": "./plugins/mushilu-studio",
       "description": "End-to-end Mushilu-San-UI component pipeline — scope, spec, build, parallel review/audit, test, docs, and release — orchestrated as one workflow.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "category": "development"
     },
     {
       "name": "new-public-project",
       "source": "./plugins/new-public-project",
       "description": "Start a new open-source project secure from the first commit: scaffolds LICENSE, SECURITY.md, CODEOWNERS, PR and issue templates, CI (gitleaks, CodeQL, PR-title lint), Dependabot and a secret-blocking pre-commit hook, creates a private GitHub repo, then audits for secrets and personal data before making it public and applying branch protection, push protection and locked-down Actions.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "category": "development"
     },
     {
@@ -70,7 +70,7 @@
       "name": "skill-authoring",
       "source": "./plugins/skill-authoring",
       "description": "Audit, grade, and improve Claude Code skills and Cursor rules, resolve overlap between them, and design or review AI agents around a frozen model by improving the harness. Skills: skill-qa-agent, building-agents.",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "category": "development"
     },
     {

@@ -23,7 +23,7 @@ The build process is **global `CLAUDE.md` §Component build workflow — one com
 
 1. Read the spec; create the `TaskCreate` subtasks exactly as the global workflow mandates.
 2. Mark exactly **one** subtask `in_progress`; complete it; mark it `completed` before starting the next. Never batch or skip ahead.
-3. If a subtask fails (red test, build error), **stop and fix it** before marking complete — and if you're thrashing, hand to Sleuth `/debugging:sleuth` (the 3-failed-fixes law) rather than guessing.
+3. If a subtask fails (red test, build error), **stop and fix it** before marking complete — and if you're thrashing, hand to `superpowers:systematic-debugging` (the 3-failed-fixes law) rather than guessing.
 4. As each step lands, append a one-line status to the build log — not a rewrite of the step.
 
 ## Output artifact

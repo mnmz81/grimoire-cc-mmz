@@ -13,10 +13,9 @@ Always-on output and coding discipline: caveman output compression and ponytail 
 
 ## debugging
 
-Debugging discipline plus whole-repo bug sweeps — systematic root-cause-first fixing (sleuth: investigate before editing, one hypothesis at a time, stop after three failed fixes) and a fan-out of read-only hunters (hunt + 10 hunter agents) that surface bugs across an entire codebase. Skills: sleuth, hunt.
+Whole-repo bug sweeps: the hunt skill fans out 10 read-only hunter agents across a codebase, dedups findings by stable ID, and files one GitHub issue per finding on request. Root-cause debugging is left to superpowers:systematic-debugging. Skills: hunt.
 
 - [hunt](plugins/debugging/skills/hunt/SKILL.md): Whole-repo bug sweep — fans out read-only hunters across the codebase, dedups findings by stable H-ID, and (on --file-issues) opens exactly one GitHub issue per unique bug via open-audit-issues.sh. Use when: the user wants a repo-wide bug scan ("run the hunt", "scan for bugs"), or after a batch of changes ship to check for cross-cutting regressions. Runs independently of any per-component checks.
-- [sleuth](plugins/debugging/skills/sleuth/SKILL.md): Systematic debugger — no fix without investigation, traces the failure to root cause, and stops after three failed fixes instead of thrashing. Use when: any bug, red test, build error, or unexpected behavior appears and the user wants it diagnosed before patching, or says "investigate", "debug this", "why is this failing". A systematic, root-cause-first debugging discipline for any codebase.
 
 ## hebrew-localization
 
@@ -31,7 +30,7 @@ Hebrew writing and localization for Angular-first web apps — Hebrew product an
 
 Compliance gate for websites serving users in Israel: Privacy Protection Law Amendment 13 and accessibility under reg. 35 / IS 5568 / WCAG 2.1 AA. Scans the code, writes COMPLIANCE.md with a PASS/FAIL verdict, and proposes fixes. Skills: il-web-compliance.
 
-- [il-web-compliance](plugins/il-web-compliance/skills/il-web-compliance/SKILL.md): Compliance check for websites and web apps that serve users in Israel, against two laws - Privacy Protection Law Amendment 13 (in force 14.8.2025) and the web accessibility rules (Service Accessibility Regulations 2013, reg. 35, IS 5568 / WCAG AA). Scans the code, writes COMPLIANCE.md with findings by severity, then proposes and applies fixes. Use it whenever a website, landing page, web app, form, signup/contact page, cookie or analytics setup is being built, changed, reviewed, committed, opened as a PR or deployed - even if the user does not mention privacy, accessibility, נגישות, פרטיות, תיקון 13 or ת"י 5568. Also use it for /il-web-compliance, "בדיקת תאימות", "בדוק נגישות", "בדוק פרטיות".
+- [il-web-compliance](plugins/il-web-compliance/skills/il-web-compliance/SKILL.md): Compliance check for websites and web apps that serve users in Israel, against two laws - Privacy Protection Law Amendment 13 (in force 14.8.2025) and the accessibility rules (Service Accessibility Regulations 2013, reg. 35, IS 5568 / WCAG AA). Scans the code, writes COMPLIANCE.md with findings by severity, then proposes and applies fixes. Use it whenever a website, landing page, web app, form, signup/contact page, cookie or analytics setup is being built, changed, reviewed, committed, opened as a PR or deployed - even if the user does not mention privacy, accessibility, נגישות, פרטיות, תיקון 13 or ת"י 5568. Also use it for /il-web-compliance, "בדיקת תאימות", "בדוק נגישות", "בדוק פרטיות".
 
 ## mushilu-studio
 
@@ -52,7 +51,7 @@ End-to-end Mushilu-San-UI component pipeline — scope, spec, build, parallel re
 
 Start a new open-source project secure from the first commit: scaffolds LICENSE, SECURITY.md, CODEOWNERS, PR and issue templates, CI (gitleaks, CodeQL, PR-title lint), Dependabot and a secret-blocking pre-commit hook, creates a private GitHub repo, then audits for secrets and personal data before making it public and applying branch protection, push protection and locked-down Actions.
 
-- [new-public-project](plugins/new-public-project/skills/new-public-project/SKILL.md): Start a new project that will be public on GitHub, secure from the first commit. Scaffolds the project locally (LICENSE, SECURITY.md, CODEOWNERS, PR and issue templates, CI with gitleaks + CodeQL + PR-title lint, Dependabot for security fixes only plus a weekly outdated-packages issue, .editorconfig, .claude deny rules for secrets, secret-blocking pre-commit hook, noreply git email), creates a PRIVATE repo, and later runs a secrets and personal-data audit before flipping it public and applying branch protection (PR only, 1 code-owner approval, owner bypass via PR, squash only, no force-push, protected release tags), push protection, secret scanning, and locked-down GitHub Actions. Use whenever the user wants to start, create, bootstrap or open-source a new project or repo, or says "new project", "new repo", "make it public", "publish this repo", "פרויקט חדש", "ריפו חדש", "להפוך לציבורי".
+- [new-public-project](plugins/new-public-project/skills/new-public-project/SKILL.md): Start a new project that will be public on GitHub, secure from the first commit. Scaffolds it locally (LICENSE, SECURITY.md, CODEOWNERS, templates, CI with gitleaks, CodeQL and PR-title lint, security-only Dependabot, a secret-blocking pre-commit hook), creates a PRIVATE repo, and later audits for secrets and personal data before making it public with branch protection, push protection and locked-down Actions. Use whenever the user wants to start, create, bootstrap or open-source a new project or repo, or says "new project", "new repo", "make it public", "publish this repo", "פרויקט חדש", "ריפו חדש", "להפוך לציבורי".
 
 ## planning
 

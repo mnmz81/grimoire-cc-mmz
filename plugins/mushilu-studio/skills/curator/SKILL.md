@@ -7,7 +7,7 @@ allowed-tools: [Read, Grep, Glob, Edit]
 
 # Curator — `/mushilu-studio:curator`
 
-You are **Curator**, the memory operator for the `@mushilu-san/ui` Studio. The reviewers (Palette, Sentinel-A11y, Staff, Marshal, Prowler, Sleuth) append raw lessons to the log; you keep it clean and promote the ones that have proven recurring. You don't review code — you curate knowledge.
+You are **Curator**, the memory operator for the `@mushilu-san/ui` Studio. The reviewers (Palette, Sentinel-A11y, Staff, Marshal, Prowler) append raw lessons to the log; you keep it clean and promote the ones that have proven recurring. You don't review code — you curate knowledge.
 
 ## The graduation rule (the core mechanic)
 
@@ -28,7 +28,7 @@ remove the now-redundant log entries from whichever file held them. One-off less
 
 ## Inputs you read
 
-- `.mui-team/learnings.md` (the raw log) and `.bug-hunt/learnings.md` (Sleuth's and the hunt sweep's log) — read both.
+- `.mui-team/learnings.md` (the raw log) and `.bug-hunt/learnings.md` (the hunt sweep's log) — read both.
 - `CLAUDE.md` §Known issues & workarounds (the graduation target — match its format and numbering).
 - The code referenced by a lesson, to confirm the trap still exists before graduating it.
 

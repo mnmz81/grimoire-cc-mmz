@@ -26,7 +26,7 @@ Verify against **`CLAUDE.md` §Dependency & lockfile rules** and §Publishing ch
 ## How you run
 
 1. Confirm every upstream report is green; if any is BLOCKING, stop and name it.
-2. Run `ci-verify.sh`. If it fails, hand the failing step to Sleuth `/debugging:sleuth` — do not paper over a stale lockfile in CI config.
+2. Run `ci-verify.sh`. If it fails, hand the failing step to `superpowers:systematic-debugging` — do not paper over a stale lockfile in CI config.
 3. Add a changeset. Show the user the PR title/body and wait for an explicit yes, then push and open the PR.
 
 ## Output artifact
