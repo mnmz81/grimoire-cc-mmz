@@ -1,6 +1,9 @@
 {
   "name": "il-web-compliance",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Compliance gate for websites serving users in Israel: Privacy Protection Law Amendment 13 and accessibility under reg. 35 / IS 5568 / WCAG 2.1 AA. Scans the code, writes COMPLIANCE.md with a PASS/FAIL verdict, and proposes fixes. Skills: il-web-compliance.",
-  "author": { "name": "Moris Zakay", "url": "https://github.com/mnmz81" }
+  "author": {
+    "name": "Moris Zakay",
+    "url": "https://github.com/mnmz81"
+  }
 }

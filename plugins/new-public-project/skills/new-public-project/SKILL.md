@@ -2,13 +2,10 @@
 name: new-public-project
 description: >
   Start a new project that will be public on GitHub, secure from the first commit. Scaffolds
-  the project locally (LICENSE, SECURITY.md, CODEOWNERS, PR and issue templates, CI with
-  gitleaks + CodeQL + PR-title lint, Dependabot for security fixes only plus a weekly
-  outdated-packages issue, .editorconfig, .claude deny rules for secrets,
-  secret-blocking pre-commit hook, noreply git email), creates a PRIVATE repo, and later runs a
-  secrets and personal-data audit before flipping it public and applying branch protection
-  (PR only, 1 code-owner approval, owner bypass via PR, squash only, no force-push, protected
-  release tags), push protection, secret scanning, and locked-down GitHub Actions.
+  it locally (LICENSE, SECURITY.md, CODEOWNERS, templates, CI with gitleaks, CodeQL and
+  PR-title lint, security-only Dependabot, a secret-blocking pre-commit hook), creates a
+  PRIVATE repo, and later audits for secrets and personal data before making it public with
+  branch protection, push protection and locked-down Actions.
   Use whenever the user wants to start, create, bootstrap or open-source a new project or repo,
   or says "new project", "new repo", "make it public", "publish this repo", "פרויקט חדש",
   "ריפו חדש", "להפוך לציבורי".
@@ -57,9 +54,9 @@ The user wants these on every new project. Apply them after `np-init.sh`, or whe
 The user does not want Dependabot to open version-update PRs. The scaffold sets this up; keep it that way in every project, and apply the same when asked to "turn off Dependabot PRs" in an existing repo:
 
 - `.github/dependabot.yml`: every `updates` entry has `open-pull-requests-limit: 0`. Do not delete the entries: Dependabot security updates need them (and the `registries` block, if the project has a private registry).
-- npm projects (`ts`, `node`): `scripts/outdated-issue.sh` and the `outdated` workflow (Monday 06:00 UTC, or `gh workflow run outdated.yml`). It keeps one issue, "Dependency updates available", and closes it when nothing is outdated. `DRY_RUN=1` prints the body only.
+- npm projects (`ts`, `node`): `outdated-issue.sh` (copied into the project from `${CLAUDE_PLUGIN_ROOT}/templates/outdated-npm/scripts/`) and the `outdated` workflow (Monday 06:00 UTC, or `gh workflow run outdated.yml`). It keeps one issue, "Dependency updates available", and closes it when nothing is outdated. `DRY_RUN=1` prints the body only.
 - Security-fix PRs and Dependabot alerts stay on (`np-publish.sh` enables them). Turn security PRs off only if the user asks.
-- Existing repo: run `scripts/np-deps.sh [--secret NAME]` (adds limit-0 entries for actions, npm per lockfile dir, uv/pip, the outdated workflow, and `NPM_READ_TOKEN` for a private GitHub Packages registry; opens a PR, never merges; `DRY_RUN=1` previews). A private package of another owner needs a PAT secret: `GITHUB_TOKEN` gets 403.
+- Existing repo: run `${CLAUDE_PLUGIN_ROOT}/scripts/np-deps.sh [--secret NAME]` (adds limit-0 entries for actions, npm per lockfile dir, uv/pip, the outdated workflow, and `NPM_READ_TOKEN` for a private GitHub Packages registry; opens a PR, never merges; `DRY_RUN=1` previews). A private package of another owner needs a PAT secret: `GITHUB_TOKEN` gets 403.
 - In an existing repo, ask before closing open Dependabot PRs, then close them with `gh pr close <n> --comment ...`.
 - Limits: the issue covers npm only. `python` projects and GitHub Actions versions get no update report. A project with a private registry must pass its token (`NODE_AUTH_TOKEN`) to both steps of the workflow.
 

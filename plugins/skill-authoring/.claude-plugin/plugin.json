@@ -1,6 +1,6 @@
 {
   "name": "skill-authoring",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Audit, grade, and improve Claude Code skills and Cursor rules, resolve overlap between them, and design or review AI agents around a frozen model by improving the harness. Skills: skill-qa-agent, building-agents.",
   "author": {
     "name": "Moris Zakay",

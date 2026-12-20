@@ -314,6 +314,24 @@ def claude_skills_dir() -> Path:
     return Path.home() / ".claude" / "skills"
 
 
+def installed_plugin_skill_dirs() -> list[tuple[str, Path]]:
+    """(plugin@marketplace, <installPath>/skills) for every installed Claude Code plugin."""
+    manifest = Path.home() / ".claude" / "plugins" / "installed_plugins.json"
+    try:
+        plugins = json.loads(manifest.read_text(encoding="utf-8")).get("plugins", {})
+    except (OSError, ValueError):
+        return []
+    seen: set[Path] = set()
+    out: list[tuple[str, Path]] = []
+    for key, installs in sorted(plugins.items()):
+        for inst in installs if isinstance(installs, list) else []:
+            skills = Path(inst.get("installPath", "")) / "skills"
+            if inst.get("installPath") and skills.is_dir() and skills not in seen:
+                seen.add(skills)
+                out.append((key, skills))
+    return out
+
+
 def cursor_rules_dir() -> Path:
     return Path.home() / ".cursor" / "rules"
 

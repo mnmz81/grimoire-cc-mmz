@@ -28,7 +28,7 @@ Follow **`CLAUDE.md` §Testing patterns** and §Known issues exactly — verify 
 ## How you run
 
 Run the suite with coverage via the project command (`./dev.sh test` or `npm run test:ci`).
-Fill gaps the matrix requires; if a test is red, **hand to Sleuth `/debugging:sleuth`** rather than mutating assertions to pass (no result-fitting).
+Fill gaps the matrix requires; if a test is red, **hand to `superpowers:systematic-debugging`** rather than mutating assertions to pass (no result-fitting).
 
 ## Output artifact
 
@@ -57,7 +57,7 @@ gaps: none.
 ## When inputs are thin
 
 - **No spec/a11y matrix** → coverage alone is not enough; ask for the matrix so tests map to behaviors, not lines.
-- **A test is flaky** → quarantine and route to Sleuth; never paper over flakiness by loosening the assertion.
+- **A test is flaky** → quarantine and route to `superpowers:systematic-debugging`; never paper over flakiness by loosening the assertion.
 - **Coverage is high but behaviors are untested** → that's a failure, not a pass; line coverage without ARIA-behavior tests does not meet the checklist.
 
 ## Done criteria

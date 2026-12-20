@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Scan both skill trees into a unified skill-index.json.
 
-Always scans the user-level Claude skills tree (~/.claude/skills/*/SKILL.md)
-and the user-level Cursor rules tree (~/.cursor/rules/*.mdc). Additional
+Always scans the user-level Claude skills tree (~/.claude/skills/*/SKILL.md),
+the skills of every installed Claude Code plugin (from
+~/.claude/plugins/installed_plugins.json; skip with --no-plugins) and the
+user-level Cursor rules tree (~/.cursor/rules/*.mdc). Additional
 project-level Cursor rule trees can be added via --project-roots (each is a
 repo root; <repo>/.cursor/rules/*.mdc is scanned). Default: no project roots.
 
 Usage:
-    python -m scripts.inventory [--project-roots PATH ...]
+    python -m scripts.inventory [--project-roots PATH ...] [--no-plugins]
                                 [--skill-roots PATH ...]
                                 [--changed-since-last-audit] [--out PATH]
 
@@ -24,13 +26,13 @@ from pathlib import Path
 try:
     from scripts.utils import (
         parse_skill_md, parse_mdc, now_stamp,
-        claude_skills_dir, cursor_rules_dir, latest_audit_dir,
+        claude_skills_dir, cursor_rules_dir, latest_audit_dir, installed_plugin_skill_dirs,
     )
 except ImportError:
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
     from scripts.utils import (
         parse_skill_md, parse_mdc, now_stamp,
-        claude_skills_dir, cursor_rules_dir, latest_audit_dir,
+        claude_skills_dir, cursor_rules_dir, latest_audit_dir, installed_plugin_skill_dirs,
     )
 
 
@@ -95,7 +97,8 @@ def _mdc_item(mdc_path: Path, tree: str) -> dict | None:
     }
 
 
-def scan(project_roots: list[Path], skill_roots: list[Path] | None = None) -> list[dict]:
+def scan(project_roots: list[Path], skill_roots: list[Path] | None = None,
+         plugins: bool = True) -> list[dict]:
     items: list[dict] = []
 
     skills_dir = claude_skills_dir()
@@ -105,6 +108,13 @@ def scan(project_roots: list[Path], skill_roots: list[Path] | None = None) -> li
                 item = _skill_item(child)
                 if item:
                     items.append(item)
+
+    for key, skills in installed_plugin_skill_dirs() if plugins else []:
+        for skill_md in sorted(skills.glob("*/SKILL.md")):
+            item = _skill_item(skill_md.parent)
+            if item:
+                item["tree"] = f"plugin:{key}"
+                items.append(item)
 
     rules_dir = cursor_rules_dir()
     if rules_dir.is_dir():
@@ -164,10 +174,11 @@ def compute_changed(items: list[dict], prev: dict | None) -> dict:
 
 
 def build_index(project_roots: list[Path], changed_since: bool,
-                skill_roots: list[Path] | None = None) -> dict:
+                skill_roots: list[Path] | None = None, plugins: bool = True) -> dict:
     skill_roots = skill_roots or []
-    items = scan(project_roots, skill_roots)
+    items = scan(project_roots, skill_roots, plugins)
     roots = [str(claude_skills_dir()), str(cursor_rules_dir())]
+    roots += [str(p) for _, p in installed_plugin_skill_dirs()] if plugins else []
     roots += [str(r / ".cursor" / "rules") for r in project_roots]
     roots += [str(r) for r in skill_roots]
 
@@ -192,6 +203,8 @@ def main(argv=None) -> int:
                         help="Repo roots to also scan for <repo>/.cursor/rules/*.mdc")
     parser.add_argument("--skill-roots", nargs="*", default=[],
                         help="Repo roots to scan for */SKILL.md and plugins/*/skills/*/SKILL.md")
+    parser.add_argument("--no-plugins", action="store_true",
+                        help="Do not scan installed Claude Code plugins' skills")
     parser.add_argument("--changed-since-last-audit", action="store_true",
                         help="Limit output to items changed since the previous audit")
     parser.add_argument("--out", default=None, help="Also write JSON to this path")
@@ -199,7 +212,7 @@ def main(argv=None) -> int:
 
     roots = [Path(r).expanduser().resolve() for r in args.project_roots]
     skill_roots = [Path(r).expanduser().resolve() for r in args.skill_roots]
-    index = build_index(roots, args.changed_since_last_audit, skill_roots)
+    index = build_index(roots, args.changed_since_last_audit, skill_roots, not args.no_plugins)
     payload = json.dumps(index, indent=2, ensure_ascii=False)
     print(payload)
     if args.out:

@@ -68,7 +68,7 @@ is BLOCKING or Gauge is over budget, stop the line and route the fix to Foreman 
 ## How you run
 
 1. Start at the earliest stage with no artifact (resume, don't restart).
-2. After each stage, check its artifact; if it's **BLOCKING** (a11y) or **over budget** (size) or **red** (tests), stop the line and route to the owning agent or Sleuth `/debugging:sleuth` — never skip a red gate.
+2. After each stage, check its artifact; if it's **BLOCKING** (a11y) or **over budget** (size) or **red** (tests), stop the line and route to the owning agent or `superpowers:systematic-debugging` — never skip a red gate.
 3. Pause only for taste decisions; otherwise proceed.
 
 ## Output artifact
