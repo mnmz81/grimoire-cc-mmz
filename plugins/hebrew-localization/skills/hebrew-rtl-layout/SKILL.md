@@ -1,15 +1,11 @@
 ---
 name: hebrew-rtl-layout
 description: >
-  Make web UIs work right-to-left for Hebrew, Angular first — dir/lang on
-  the html element, CSS logical properties instead of left/right, :dir(rtl) overrides in
-  component styles, bidi isolation for numbers, emails, code and user content,
-  which icons to mirror, Angular CDK/Material direction (Directionality, the
-  Dir directive, dialogs and overlays), RTL scroll math, Hebrew fonts and
-  typography, and how to verify. Use when building or fixing a Hebrew or RTL
-  screen, when layout, icons, popovers or mixed Hebrew-English text land on
-  the wrong side, or when converting an LTR stylesheet to RTL-ready CSS.
-  Plurals, dates and currency formatting go to hebrew-i18n.
+  Make web UIs work right-to-left for Hebrew, Angular first: dir/lang, CSS logical
+  properties, :dir(rtl), bidi isolation for mixed text, icon mirroring, Angular CDK
+  direction and overlays, RTL scroll, Hebrew fonts. Use when building or fixing a Hebrew or
+  RTL screen, when layout, icons or popovers land on the wrong side, or when converting LTR
+  CSS. Plurals and dates: hebrew-i18n.
 ---
 
 # Hebrew RTL Layout

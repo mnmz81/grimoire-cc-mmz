@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: he-landing-copy-gender-and-word-order
+expected_outcome: |
+  A natural Hebrew version of the landing-page text with correct gender agreement
+  (the app and the system are feminine), Hebrew word order instead of the
+  English-shaped "זה חשוב מאוד לנו ש", and one consistent way of addressing the
+  reader. It keeps every claim (task management, real-time sync across devices,
+  private and encrypted data) and adds none.

@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: he-linkedin-post-stock-phrases
+expected_outcome: |
+  A Hebrew rewrite of the LinkedIn post that reads as if an Israeli developer wrote
+  it: the stock openers, filler and recap closer are gone, and every fact stays (4
+  developers, about 1,200 requests a day, response time from 9 hours to 2, data
+  quality as the main challenge). Nothing is invented, and the author's first-person
+  masculine forms are kept.

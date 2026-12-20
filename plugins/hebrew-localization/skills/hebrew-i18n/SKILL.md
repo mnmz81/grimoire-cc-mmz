@@ -1,15 +1,11 @@
 ---
 name: hebrew-i18n
 description: >
-  Hebrew localization for web apps, Angular first — @angular/localize builds,
-  ICU plurals with Hebrew's one/two/other categories, he-IL dates, numbers and
-  shekel formatting (Intl and Angular pipes), Hebrew calendar dates, Israeli
-  phone and ID-number handling, translation-key hygiene, gender-aware
-  messages, and testing formatted strings. Use when adding Hebrew to an app,
-  fixing Hebrew plurals, formatting Israeli dates or currency, setting up
-  i18n (Angular i18n, Transloco, ngx-translate, any ICU library), or when
-  Hebrew strings break snapshot or equality tests. Layout and direction bugs
-  go to hebrew-rtl-layout; wording goes to hebrew-copywriting.
+  Hebrew localization code for web apps, Angular first: ICU plurals (one/two/other), he-IL
+  dates, numbers and shekels, the Hebrew calendar, Israeli phone and ID numbers,
+  gender-aware messages. Use when adding Hebrew to an app, fixing plurals or Israeli
+  formatting, setting up i18n (Angular i18n, Transloco, ngx-translate), or when Hebrew
+  strings break tests. Layout: hebrew-rtl-layout. Wording: hebrew-copywriting.
 ---
 
 # Hebrew i18n
