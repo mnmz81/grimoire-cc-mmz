@@ -1,6 +1,6 @@
 {
   "name": "debugging",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Whole-repo bug sweeps: the hunt skill fans out 10 read-only hunter agents across a codebase, dedups findings by stable ID, and files one GitHub issue per finding on request. Root-cause debugging is left to superpowers:systematic-debugging. Skills: hunt.",
   "author": {
     "name": "Moris Zakay",

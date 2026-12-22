@@ -30,7 +30,10 @@ gh label create "category:$category"  --color "c2e0c6" --description "Category: 
 issue_title="[AUDIT] $id: $title"
 
 # Idempotency: skip if an issue with this ID prefix already exists in any state.
-count=$(gh issue list --search "in:title \"[AUDIT] $id:\"" --state all --json number --jq 'length' 2>/dev/null || echo 0)
+count=$(gh issue list --search "in:title \"[AUDIT] $id:\"" --state all --json number --jq 'length') || {
+  echo "failed $id — could not check for an existing issue, nothing created" >&2
+  exit 1
+}
 if [ "$count" -gt 0 ]; then
   echo "skip $id — issue already exists"
   exit 0

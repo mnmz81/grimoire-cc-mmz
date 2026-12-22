@@ -79,14 +79,14 @@ plugins/
 install.sh                  # symlink skills into Codex/Cursor/Claude skill dirs
 llms.txt                    # generated index: one line per skill (install name, path, description)
 tests/install_test.sh       # install.sh tests (throwaway dirs only)
+tests/open_audit_issues_test.sh  # hunt issue filing, with a fake gh
+tests/pre_commit_test.sh    # what .githooks/pre-commit blocks
 scripts/
   generate-catalog.py       # source of truth: regenerate marketplace.json, INVENTORY/README tables, llms.txt
   check-frontmatter.py      # every SKILL.md frontmatter is strict YAML (--fix quotes bad descriptions)
   check-skills-cli.sh       # `npx skills` discovers every skill
-  collect.sh                # Phase 1 (historical): gather scattered skills/agents
-  build-plugins.sh          # Phase 2 (historical, one-shot): reshape into domain plugins
-  restructure-studio.sh     # R2/R3 (one-shot): consolidate Studio + split out sleuth
-  collected.tsv             # provenance log
+  update-plugin.sh          # after a merge: sync main into the local Claude Code install
+  vendor-taste-skill.sh     # re-sync taste-skill from upstream
 ```
 
 `skills/`, `agents/`, `commands/`, and `hooks/` inside a plugin are **auto-discovered** — nothing is listed individually in the manifests.
@@ -127,7 +127,7 @@ text, not the user's input or the notes that explain the changes.
 
 ## Contributing
 
-Enable the secret-blocking pre-commit hook once per clone:
+Enable the pre-commit hook once per clone. It blocks secrets, personal email addresses, and commits whose git email is not a GitHub noreply address:
 
 ```bash
 git config core.hooksPath .githooks

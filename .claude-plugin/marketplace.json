@@ -2,7 +2,6 @@
   "name": "grimoire-cc-mmz",
   "owner": {
     "name": "Moris Zakay",
-    "email": "moriszakay42@gmail.com",
     "url": "https://github.com/mnmz81"
   },
   "metadata": {
@@ -21,7 +20,7 @@
       "name": "debugging",
       "source": "./plugins/debugging",
       "description": "Whole-repo bug sweeps: the hunt skill fans out 10 read-only hunter agents across a codebase, dedups findings by stable ID, and files one GitHub issue per finding on request. Root-cause debugging is left to superpowers:systematic-debugging. Skills: hunt.",
-      "version": "2.0.0",
+      "version": "2.0.1",
       "category": "development"
     },
     {
@@ -49,7 +48,7 @@
       "name": "new-public-project",
       "source": "./plugins/new-public-project",
       "description": "Start a new open-source project secure from the first commit: scaffolds LICENSE, SECURITY.md, CODEOWNERS, PR and issue templates, CI (gitleaks, CodeQL, PR-title lint), Dependabot and a secret-blocking pre-commit hook, creates a private GitHub repo, then audits for secrets and personal data before making it public and applying branch protection, push protection and locked-down Actions.",
-      "version": "1.1.2",
+      "version": "1.1.3",
       "category": "development"
     },
     {

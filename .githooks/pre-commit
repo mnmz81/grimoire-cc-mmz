@@ -1,8 +1,19 @@
 #!/usr/bin/env bash
-# Block commits that would publish a secret (this repo is public).
+# Block commits that would publish a secret or a personal email address (this repo is public).
 # Enabled per clone with: git config core.hooksPath .githooks
 # Bypass only if you are sure it is a false positive: git commit --no-verify
 set -euo pipefail
+
+# author and committer addresses are public in every commit
+for who in GIT_AUTHOR_IDENT GIT_COMMITTER_IDENT; do
+  email=$(git var "$who" | sed -E 's/.*<(.*)>.*/\1/')
+  case "$email" in
+    *@users.noreply.github.com) ;;
+    *) echo "Commit blocked: the git email is not a GitHub noreply address, so it would become public." >&2
+       echo "Set it for this clone: git config user.email '<id>+<user>@users.noreply.github.com' (see github.com/settings/emails)" >&2
+       exit 1 ;;
+  esac
+done
 
 files=$(git diff --cached --name-only --diff-filter=ACMR)
 bad=$(printf '%s\n' "$files" | grep -E '(^|/)(\.dev\.vars|\.env(\..*)?|[^/]*\.(pem|key|p12))$' || true)
@@ -21,5 +32,14 @@ if [ -n "$hits" ]; then
   echo "Commit blocked: these added lines look like secrets (values cut off):" >&2
   printf '%s\n' "$hits" | sed -E 's/^([^:]+: .{0,12}).*/  \1…/' >&2
   echo "Put secrets in .dev.vars or 'wrangler secret put', never in the repo." >&2
+  exit 1
+fi
+
+mails=$(git diff --cached -U0 --diff-filter=ACMR |
+  awk '/^\+\+\+ /{f=substr($0,7)} /^\+[^+]/{print f": "substr($0,2)}' |
+  grep -iE '[A-Za-z0-9._%+-]+@(gmail|googlemail|outlook|hotmail|live|yahoo|icloud|proton|protonmail|walla)\.' || true)
+if [ -n "$mails" ]; then
+  echo "Commit blocked: these files add a personal email address:" >&2
+  printf '%s\n' "$mails" | sed -E 's/^([^:]+):.*/  \1/' | sort -u >&2
   exit 1
 fi

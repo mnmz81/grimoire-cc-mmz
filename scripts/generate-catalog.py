@@ -34,7 +34,7 @@ INVENTORY = ROOT / "INVENTORY.md"
 README = ROOT / "README.md"
 LLMS = ROOT / "llms.txt"
 
-OWNER = {"name": "Moris Zakay", "email": "moriszakay42@gmail.com", "url": "https://github.com/mnmz81"}
+OWNER = {"name": "Moris Zakay", "url": "https://github.com/mnmz81"}
 METADATA = {"description": "Personal skills & agents, organized by domain.", "version": "1.0.0"}
 DEFAULT_CATEGORY = "development"
 
