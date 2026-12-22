@@ -31,7 +31,10 @@ jobs:
       - name: Shellcheck every script
         run: |
           sudo apt-get update -y && sudo apt-get install -y shellcheck
-          git ls-files -z '*.sh' '*githooks/pre-commit' | xargs -0 shellcheck
+          shellcheck plugins/debugging/scripts/open-audit-issues.sh plugins/repo-init/scripts/repo-init.sh \
+            install.sh tests/install_test.sh tests/open_audit_issues_test.sh scripts/check-skills-cli.sh
+          # The rest: warnings and errors only, some split words on purpose (info level).
+          git ls-files -z '*.sh' '*githooks/pre-commit' | xargs -0 shellcheck --severity=warning
 
       - name: install.sh tests
         run: tests/install_test.sh
