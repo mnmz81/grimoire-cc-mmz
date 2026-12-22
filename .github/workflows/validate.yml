@@ -32,7 +32,8 @@ jobs:
         run: |
           sudo apt-get update -y && sudo apt-get install -y shellcheck
           shellcheck plugins/debugging/scripts/open-audit-issues.sh plugins/repo-init/scripts/repo-init.sh \
-            install.sh tests/install_test.sh tests/open_audit_issues_test.sh scripts/check-skills-cli.sh
+            install.sh tests/install_test.sh tests/open_audit_issues_test.sh \
+            tests/pre_commit_test.sh scripts/check-skills-cli.sh
           # The rest: warnings and errors only, some split words on purpose (info level).
           git ls-files -z '*.sh' '*githooks/pre-commit' | xargs -0 shellcheck --severity=warning
 
@@ -41,6 +42,9 @@ jobs:
 
       - name: open-audit-issues.sh tests
         run: tests/open_audit_issues_test.sh
+
+      - name: pre-commit hook tests
+        run: tests/pre_commit_test.sh
 
       - name: skill-qa-agent tests
         working-directory: plugins/skill-authoring/skills/skill-qa-agent

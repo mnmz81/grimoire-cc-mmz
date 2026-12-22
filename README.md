@@ -80,6 +80,7 @@ install.sh                  # symlink skills into Codex/Cursor/Claude skill dirs
 llms.txt                    # generated index: one line per skill (install name, path, description)
 tests/install_test.sh       # install.sh tests (throwaway dirs only)
 tests/open_audit_issues_test.sh  # hunt issue filing, with a fake gh
+tests/pre_commit_test.sh    # what .githooks/pre-commit blocks
 scripts/
   generate-catalog.py       # source of truth: regenerate marketplace.json, INVENTORY/README tables, llms.txt
   check-frontmatter.py      # every SKILL.md frontmatter is strict YAML (--fix quotes bad descriptions)
@@ -126,7 +127,7 @@ text, not the user's input or the notes that explain the changes.
 
 ## Contributing
 
-Enable the secret-blocking pre-commit hook once per clone:
+Enable the pre-commit hook once per clone. It blocks secrets, personal email addresses, and commits whose git email is not a GitHub noreply address:
 
 ```bash
 git config core.hooksPath .githooks

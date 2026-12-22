@@ -12,6 +12,7 @@ scripts/check-frontmatter.py           # SKILL.md frontmatter is strict YAML
 scripts/check-skills-cli.sh            # `npx skills` finds every skill
 tests/install_test.sh
 tests/open_audit_issues_test.sh
+tests/pre_commit_test.sh
 python3 tests/catalog_status_test.py
 claude plugin validate .
 scripts/update-plugin.sh               # main only, after a merge: refresh the local install
@@ -27,5 +28,5 @@ The Python scripts in `scripts/` need `pyyaml`. `.github/workflows/validate.yml`
 - A description that opens with "Alternative to X" marks the plugin as an alternative in the README table.
 - `taste-skill/skills/` is vendored: change `overrides/` and run `scripts/vendor-taste-skill.sh`. Other vendored skills list their source in `UPSTREAM.md`.
 - Evals live in `plugins/<name>/evals/`, not inside `skills/`. They spend Claude usage, so run one case first.
-- The repo is public: no secrets, emails or local paths. Run `git config core.hooksPath .githooks` once per clone.
+- The repo is public: no secrets, emails or local paths. Run `git config core.hooksPath .githooks` once per clone. The hook blocks secrets, personal email addresses and any git email that is not GitHub noreply.
 - `main` takes squash-merged PRs only, with Conventional Commits titles.
